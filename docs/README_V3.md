@@ -1,0 +1,6 @@
+# IRON DOMINION V3.0 – Landscape & Tactical Refinement
+Single-player, bilingual, 8 battlefields, 4320 × 3600 units. Static Netlify site. Deploy contents of ZIP at site root. No external runtime assets.
+
+Changes: deterministic terrain patches, themed sand/snow/grass, riverbank stones and reeds, detailed conifers, dust trails and damaged-car smoke; chunk fallback and directional prefetch, LRU cache, revised frame scheduling; A* priority queue, more precise line-of-sight checks, corrected AI search and ammo supply fallback, collision approach speed and mass, unsafe mine placement rejection, shorter projectile spawn offset, connected gamepad selection. Procedural physical geometry and save schema retained from V2. Canvas 2D pseudo-3D remains intentional for low-end performance.
+
+Tests: syntax checks for five JS files; 64 worlds across 8 maps (geometry and reachable cell sets matched V2), 512 safe positions and 64 sample paths; Chromium inline harness, 8 stages, 1,200 simulation steps in stage 8, three weapons, save/load, victory, defeat, language; explicit V2 save import, unsafe mine placement and AI supply fallback. Browser storage emulated. Device FPS, thermal behavior, gamepad hardware, offline PWA and actual Netlify deploy not verified. Artwork remains below the reference Velocity Warfare V119 quality target.

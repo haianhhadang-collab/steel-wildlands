@@ -1,0 +1,8 @@
+# STEEL WILDLANDS V15.0 – Tactical Pressure
+
+Changes from Iron Dominion V14:
+- Rebranded visible title, bilingual menu, browser title, manifest, icon and service-worker cache. Kept existing `iron.*` storage keys on purpose: same-origin saves remain compatible, but a new Netlify subdomain cannot access previous origin's saves.
+- AI now holds a useful firing distance when its gun is lined up and its route is clear, with different preferred distances for heavy vehicles and rocket-only vehicles; advances or reverses as appropriate. Close combat, finite cover and supply behaviors still take precedence. Empty-weapon fallback no longer retains a previous attack destination if no supply is available.
+- Cached car art adds bonnet panel creases, glass highlights and armor fasteners. No new external resources, unchanged world generation and rules.
+
+Tests performed: 13 JS syntax checks; Chromium inline tests for 8 stages, 64 map seeds, 512 safe positions, sample paths, 1,200 simulation steps with 40 enemies (test-only increased player HP), 3 weapons, input, simulated save/restore, win/loss, bilingual menu and mobile layout. Five ranged scenarios, seven close-range hit cases, rocket-only/empty/blocked shot checks, Alt/Esc and visibility pause; 8 cover scenarios, 8 zoom settings on 4 viewport sizes; 4 menu sizes. No page exceptions in final passing tests. Initial combat fixture failed to locate an open area, fixed by deterministic seed and initialized trails; initial ranged fixture tested the exact neutral threshold, adjusted to an actual reverse range. Asset-origin navigation was blocked by the test environment. Real hardware FPS, actual Netlify deployment and offline PWA are unverified.

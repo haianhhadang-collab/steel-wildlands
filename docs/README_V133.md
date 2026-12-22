@@ -1,0 +1,3 @@
+# STEEL WILDLANDS V133.0 — Passage Audit & Transparent Top HUD
+
+Changes: expanded the close-range passage solver so vehicles can recover more valid routes through genuinely open gaps and broad corners. The nearby connected-cell search now checks a wider local neighborhood, and the fine path search now works over a larger area with denser 10-unit sampling and a higher expansion budget. This is meant to reduce cases where a vehicle refuses a path that is physically open. The top in-game function buttons were also redesigned into a cleaner transparent glass style, including the upper-right tool buttons and zoom controls. Touch controls, analog steering, weather, graphics and weapon UI from V132 are preserved. Revision/cache 1330.

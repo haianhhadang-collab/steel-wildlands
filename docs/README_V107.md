@@ -1,0 +1,9 @@
+# STEEL WILDLANDS V107.0 — Surface Continuity & Trail Detail
+
+- Vehicle-to-vehicle overlap correction now checks the swept solid footprint along each correction segment; retains water/border safety checks and allows positive clearance. A small safe gap remains at solid contact. Reset the tyre-track anchor after displacement so a lateral push does not create an artificial connecting track.
+- When normal driving is blocked partway along its movement, process shallow-water/foliage effects and tyre traces along the actual accepted segment before stopping. No change to damage, speed settings, collider size or passable terrain classification.
+- During defeat/result scenes, stop using stale forward velocity for smoke drift; rising smoke and wind remain animated.
+- Static dirt-trail finish: paired worn wheel paths, highlights, scattered shoulder gravel and sparse center grass, biome-specific colors. Skip water, roads and edge terrain. Separate yield in incremental tile bake; no new per-frame particles or colliders.
+- Preserve V106 combat, AI, 360-degree analog, device profiles, no campaign saves, 140% HP, 12% speed boost, eight maps, passable shrubs/puddles and visual-only weather.
+
+Verification: 34 JS syntax checks; 20 inherited regression suites; seven targeted checks (grazing contact, positive clearance, blocked correction, track reset, ending smoke, partial-travel splash); eight seeded maps at 120 updates each. Chromium inline DOM/Canvas with simulated storage, RAF and gamepad: three profiles, real tile generation, steering, braking, neutral guard and abort; no page errors. Pixel tests: 1556/1443/1443 nontransparent pixels for grassland/desert/snow test trails; zero on road/water masks. Screenshot reviewed. Not measured on actual hardware: FPS, Bluetooth, sustained play, live hosting or offline service-worker lifecycle. Collision remains an approximation; new swept check retains sampled fallback at start contact.

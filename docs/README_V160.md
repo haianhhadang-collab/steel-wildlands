@@ -1,0 +1,12 @@
+# STEEL WILDLANDS V160.0 — Search Route & Acoustic Consistency
+
+Based on V159.0. Search AI now replans when its search goal moves more than 12 game units (previously 95), instead of following an obsolete path. Reset the waypoint look-ahead on a route change. Search sweeps use the same optional planning margin as ordinary driving (physical drive radius + 2), with the existing narrow-leg fallback. Engine sound is attenuated by scenery in the same way as weapon sound: open range 135, tree-covered 86%, solid-covered 76%. Gun/rocket ranges remain 340/500 before attenuation. Visible-contact priority checks actual detection range, rather than indefinitely trusting stale visibility. No changes to map geometry, physical collision radii, vehicle speeds, artwork or user controls. Version and cache updated.
+
+## Verification
+- Node syntax checks for all JS; Chromium page startup and 120 simulation ticks at 1366×768, 1280×800, 390×844; no page errors. Tests inline the local scripts, not a deployed site.
+- 16 seeded worlds (8 themes, seed 2971131721 + 419431*k + 19031*l; k=0..1, l=0..7), 12-unit grid, player drive radius 9.15. 1,243,442 sampled safe positions, all connected per map; 78,969 road, 8,807 trail, 2,871 bridge segments tested, zero failures (boundary hazards excluded).
+- Movement: 1,943 road segments; 77 obstacle contacts, pivots and reversals each; 65 close obstacle pairs examined, six valid narrow gaps driven in both directions (12 drives); 64 shoreline stop/hold/pivot/reverse and high-speed loss scenarios each. No failures.
+- Direct before/after code comparison, 4 vehicle types × 8 directions: stale search path 32/32 in V159, correct replan 32/32 in V160. Engine behind solid cover at 120 units: old unattenuated range in 32/32, new attenuated range and no alert in 32/32. Open engine range and gun/rocket ranges preserved in all 32.
+- Hearing regression: 32 cases each for stale memory, concealed shots, longer rocket range, distant silence, visual/supply/cover priority, repeat fire, stationary silence, safe sound goal, no live tracking, real shot and rejected cooldown shot. Eight genuine map/tree scenarios: all heard, approached and acquired the player within six simulated seconds; all remained on valid terrain.
+- Cover/speed regression: 2,304 projectile tests, 1,152 blast cover, 240 open shots and 408 speed tests passed.
+- Limits: sampled terrain is not exhaustive; no physical-device/gamepad testing, deployed Netlify or live service worker testing. No claim that all possible traffic jams are eliminated.

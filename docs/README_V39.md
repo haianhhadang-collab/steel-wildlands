@@ -1,0 +1,9 @@
+# STEEL WILDLANDS V39.0 — Combat Polish & Audio Efficiency
+
+Changes from V38:
+- Master, effects and ambience zero volume stop corresponding voices and loops; music pauses at zero volume and resumes when enabled. The 27 procedural samples and 20 one-shot cap remain. Audio processing is included in frame-work measurements for adaptive rendering.
+- Save validation rejects negative or excessive ammunition, invalid paths, duplicate enemy IDs, malformed bullets/mines/wrecks and invalid pickup timers; legitimate slightly negative expired pickup timers remain accepted. Save schema and map geometry unchanged.
+- AI checks actual weapon readiness/range before expensive line-of-sight checks. Rocket-only AI may use ranged combat at up to 510 units (weapon range and damage unchanged). Gun range, cover and allied obstruction rules retained.
+- Prebuilt 16-frame blast sprite atlas (about 1.6 MiB RGBA) with glow, smoke and sparks, generated during loading and reused during battle. No full-screen flashes. All V38 rendering profiles retained, no external assets.
+
+Validation: Chromium inline scripts, simulated localStorage and embedded bundled music. Two runs of all eight map selections (16 total, enemy counts 12–40 and starting distance >=1200). 27 sound buffers, 20-effect cap, pause/resume, mute and volume restoration, silent pickups, four sound sliders, victory and defeat cues. Four obstacle-navigation cases reached within 10 units without damage; ally obstruction and repositioning scenario passed; rocket-only firing and cooldown test passed. Seven malformed-save mutations rejected; valid save restored, expired pickup timer accepted. Two runs of 600 fixed updates at 40 enemies with temporarily boosted player HP; no page errors. Three rendering profiles exercised; graphics settings unchanged. Static JS syntax, PWA resources and ZIP checked. No actual Netlify, offline, physical-device audio/FPS/thermal or gamepad test.

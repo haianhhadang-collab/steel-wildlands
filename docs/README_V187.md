@@ -1,0 +1,8 @@
+# V187.0 — Stability & Adaptive Feedback
+- Analog and touch target-angle calculation now includes the existing vehicle damage turn coefficient; no change to the maximum physical turn rate or control mapping.
+- Game AI stationary hazard recognition now considers already remembered, unexpired game mine markers inside the existing game damage radius. Existing terrain checks and other hazard handling retained; no new global perception.
+- Rolling audio starts quietly above 12 game speed units with smooth gain and rate transitions. Music multipliers unchanged (.40 menu, .17 battle); existing short release and voice limits retained.
+- Adaptive render resolution can fall below the normal profile floor only after sustained overload at 30 FPS, down to max(.85, .8 × normal floor); resolution recovers before raising target FPS. No change to fixed physics update rate, terrain geometry, or artwork.
+- Mine rules unchanged from V186: 10-second simulation lifetime, timed damage, trigger and damage radii 1.5× V185, peak damage unchanged.
+- Tests: 24 short map/device runs plus 24 audio-enabled runs, 40 enemies and 120 fixed steps per run; no expanded safety violations at end samples. 26 survival/physics checks, 58 mine/audio checks, 48 audio regression checks, 16 new targeted checks and 26 UI/controller checks, all passed. Full 600-step mine timer including pause/resume passed. 34 JS syntax, 36 HTML references, 48 service worker entries verified.
+- Longer tests and limitations: see test summary in delivery. Headless Chromium viewport simulation, not physical device performance or audio listening measurements. No live Netlify deployment; no exhaustive all-routes or bridge traffic testing.

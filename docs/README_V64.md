@@ -1,0 +1,12 @@
+# STEEL WILDLANDS V64.0 — Vehicle Condition & Directional Armor
+
+## Changes
+- All vehicles use a health-dependent maximum speed multiplier: HP >=50%: 1.00; 25–<50%: 0.90; <25%: 0.75. Forward and reverse, for both player and AI. Existing acceleration/deceleration remains smooth. Existing health pickups restore 25% maximum HP and restore speed automatically as thresholds are crossed. No weapon jams or total immobilization.
+- Direct gun/rocket impacts now use the actual incoming projectile direction and a per-type front/rear armor coefficient; side impacts remain 1.00. Front/rear pairs: Scout .95/1.15, Sport .92/1.18, Interceptor .86/1.22, Combat .80/1.30, Offroad .80/1.28, Ambush .84/1.25, Firepower .72/1.38, Armored .62/1.45. Splash, collision and mine damage unchanged; friendly fire remains enabled. Rules apply to all vehicles including resumed battles.
+- Vehicle selection displays armor data; HUD reports reduced speed while damaged. Updated bilingual help. Graduated smoke on medium/critical damage, bounded to 2/3 particles per visible vehicle, respecting existing quality option.
+- V63 controller settings, AI roles, world generation, weather, road geometry, tree density, audio, three colors per model, and device quality profiles preserved. Existing saves remain compatible. Service worker and asset version advanced to V64.
+
+## Tests actually completed
+- Chromium inline harness: 29+13 controller assertions, legacy/default/custom mapping migration, seven AI assertions; eight maps with 90 simulation ticks each; final gameplay and controller settings render. Synthetic pad, initial render skipped during intermediate map starts.
+- 96 speed assertions (8 types x 6 HP levels x 2 travel directions) and 72 directional damage assertions (8 types x 3 orientations x 3 impact directions), using controlled terrain. Ten additional checks: 40-car map startup, save and restore damaged HP, two actual repair pickups, mine arming 19/20 ticks, stationary arming and self-mine damage. 600 actual simulation steps on a fresh 40-enemy map, no HP boost (player survived with 10 HP). Seven further checks for friendly gun/rocket impacts, mine expiry, chain, witness distance/occlusion and movement equality across five weather values on one map. No page exceptions reported in these four suites. All 34 JS syntax checks, asset paths and ZIP integrity checked.
+- Not a physical-device performance measurement. Full legacy weather, audio, fullscreen and PWA offline test suites were not repeated here. Netlify deployment and Bluetooth hardware remain unverified.

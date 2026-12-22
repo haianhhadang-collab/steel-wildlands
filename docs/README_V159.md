@@ -1,0 +1,11 @@
+# STEEL WILDLANDS V159.0 — Sound Investigation & Safe Passage
+
+Based on V158.0. Player gun and rocket shots now notify nearby enemy vehicles independently of audio volume. Nominal game-unit hearing ranges are 340 and 500; tree cover and solid scenery reduce range without making nearby sounds inaudible. An enemy investigates an estimated sound area, not the player's continuously updated position. Fresh gunfire can update stale memory; repeated fire refreshes memory without resetting a valid route every frame. Existing visible contact, active supply and cover decisions take precedence. Dry fire/cooldown/mine placement do not emit gunfire alerts. Search waypoints use terrain-safe candidates and the existing narrow-passage clearance fallback. Visual confirmation is still needed before direct attack.
+
+## Reproducible checks
+- Node syntax checks for all JS; Chromium runtime at 1366×768, 1280×800, 390×844.
+- 16 seeded worlds (8 themes, seeds 2961234107 + 419431*k + 19031*l; k=0..1, l=0..7); 12-unit grid, player drive radius 9.15. 1,241,056 accessible sampled points, all connected within their maps; road 78,624, trail 9,140, bridge 2,895 tested segments, zero failures. Sampling excludes map boundary hazards and is not exhaustive over all seeds.
+- Actual movement: 1,939 sampled road segments, 76 contacts/pivots/reversals, 28 bidirectional narrow-gap drives (14 valid gaps from 62 close obstacle pairs), 64 shoreline stop/hold/pivot/reverse tests, no failures in those tests.
+- Hearing: 32 cases each (4 vehicle types × 8 orientations) for stale memory, hidden gunfire, longer-range rocket hearing, distant silence, visual/supply/cover priority, repeated shots, silent stationary player, blocked rounded goal, no live tracking, real gun fire event and rejected cooldown fire. Old version failed stale memory in all 32. Eight actual map scenarios behind trees: all heard, moved closer and remained on valid terrain; seven visually acquired within the six-second test window.
+- Regression: 2,304 projectile, 1,152 blast cover, 240 open shot and 408 speed tests passed. Existing spawn locator, controls, graphics and collision sizes retained.
+- Not tested on physical gamepads/devices or on deployed Netlify; randomized maps and all traffic interactions cannot be exhaustively verified.

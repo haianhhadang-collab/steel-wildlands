@@ -1,0 +1,8 @@
+# STEEL WILDLANDS V18.0 – Living Cliffs
+
+- Refined the five natural edge types without modifying world generation version 7 or collision geometry. Cliff and abyss textures use continuous irregular strata, cracks, mineral facets and shadowed recesses; shorelines add gravel and shoals; forest belts add low vegetation.
+- Animated shoreline ripples and waterfalls where an actual river meets an abyss. Effects are clipped to boundary geometry, including overlapping solid corners, with reduced particle/line counts at low quality. No external assets or new dependencies.
+- Same save format and storage keys. Same world.js (byte-for-byte), rules, road geometry, vehicle counts and physics as V17. Existing V17 saves gain the new rendering directly. Legacy pre-V17 saves retain their original geometry.
+- New service worker cache includes art18.js; title and release label updated.
+
+Verification: Node syntax checks for all 15 JS files; 64 seeded maps, 6,912 edge sample pairs, 1,024 safe positions, 288 bridge centers, 64 sampled AI routes, 16 legacy worlds; Chromium inline load with simulated localStorage, eight stages, 1,200 simulation steps (20 seconds with test-only increased player health), all five edge collisions, border sight/projectile checks, three weapons, zoom, Alt/Esc, save/restore. Final browser run recorded no page errors. Preview screenshots use controlled camera positions; FPS labels are not device benchmarks. No actual Netlify deployment, physical hardware, gamepad, sustained FPS or offline PWA verification. Road layout not redesigned in this release. Canvas 2D simulated depth retained.

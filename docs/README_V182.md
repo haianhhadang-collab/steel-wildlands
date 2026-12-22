@@ -1,0 +1,5 @@
+# V182.0 — Timed Mines & Navigation Consistency
+- Mines detonate with the existing in-game damage, sound and visual effect after 10 seconds of active simulation from placement, even if not armed. Armed contact and chain detonation can occur earlier. No duplicate explosion. Pause freezes the timer. Both sides follow the same rule; owner and allies can be damaged. Known-mine memory now expires after 10 seconds. Vietnamese and English help updated.
+- Route steering now accounts for vehicle damage. Received teammate reports clear stale detour and route-goal fields.
+- Graphics and automatic device tuning retained from V181.
+- Tests: all 34 JS files pass syntax; 24 Chromium viewport/map combinations with 40 enemies and 120 simulation steps each, 960 safe spawns, no unsafe live enemies at final sample. 26 focused checks passed. Separate 600-step mine integration test: placement, pause, no detonation at 599 steps, damage and one explosion at step 600. AI temporarily disabled and player HP raised in that test only. No device hardware, FPS or live Netlify verification. No claim of exhaustive 100-rule coverage.

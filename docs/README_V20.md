@@ -1,0 +1,6 @@
+# STEEL WILDLANDS V20.0 — Clear Battlefield
+- Cần lái 8 hướng mặc định. Cấu hình V19 và cũ hơn được chuyển một lần sang kiểu này; các lựa chọn sau đó được giữ nguyên. Kiểu nút tách riêng vẫn có trong Cài đặt.
+- Nút bản đồ nhỏ (biểu tượng bản đồ có gạch chéo) ở góc trên phải bật/tắt radar ngay trong trận; không tạm dừng. Mặc định ẩn trên thiết bị con trỏ thô (cảm ứng), hiện trên desktop. Lưu lựa chọn theo trình duyệt. Khi ẩn, không gọi drawMap cho radar; bản đồ lớn vẫn mở riêng bằng nút tâm ngắm hoặc Tab.
+- HUD, thông báo, thanh máu, đạn, đếm địch và nút công cụ nhỏ gọn hơn; zoom tự chuyển vào khoảng trống khi ẩn radar. Giữ độ phân giải và logic game V19.
+- Kiểm thử Chromium nạp mã trực tiếp, localStorage giả lập: chuyển cấu hình cũ, bật/tắt radar, không vẽ radar ẩn, bản đồ lớn độc lập; 4 tổ hợp lái chéo và bắn với nhả ngón độc lập; 6 kích thước màn hình × 2 ngôn ngữ × 2 trạng thái radar (24 tổ hợp bố cục) không chồng lên nhau trong các phần tử được kiểm tra; 8 màn với số xe 12–40, 1200 bước mô phỏng ở màn cuối (tăng máu người chơi trong thử nghiệm); không có lỗi JavaScript ghi nhận. Node --check cho toàn bộ JS.
+- Chưa kiểm thử trên thiết bị vật lý, nhãn Netlify trực tiếp, PWA offline hay triển khai Netlify. Không thay đổi kích thước bản đồ, hình học, AI hoặc dữ liệu trận V19.

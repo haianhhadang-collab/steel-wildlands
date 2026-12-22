@@ -1,0 +1,8 @@
+# STEEL WILDLANDS V106.0 — Muzzle & Material Detail
+
+- Match projectile origin to the visible muzzle. Heavy vehicles alternate the two gun barrels, still one projectile per firing event. Rocket origin remains central. Initial launch segment is collision-tested separately, including near obstacles and other vehicles. Preserve projectile speed, lifetime, damage, ammunition and cooldown; origin changes effective center-to-end range slightly.
+- Keep mine placement behind the vehicle, but reject blocked or unsafe placement paths before consuming ammunition. No changes to mine damage or arming behavior.
+- Anchor muzzle flash to the firing position/heading, with a cached soft glow and a distinct bright core. Cached roof/glass/armor detail for eight models. Add small drainage and reflector detail to bridge decks during static tile baking. No new terrain colliders.
+- Preserve V105 analog, device profiles, adaptive frame pacing, no campaign saves, 140% player HP, 12% player speed boost, AI resupply, safe random spawn, passable shrubs/puddles, visual-only weather.
+
+Verification: 34 JS syntax checks, 20 regression suites (including V105 targeted analog), 16 new targeted assertions, 8 seeded maps at 120 fixed updates each. Chromium inline DOM/Canvas with simulated controller, storage and RAF: all three viewport/profile combinations, movement, braking, neutral guard, gun input and abort; no page errors. Canvas pixel test: eight chassis detail layers and muzzle flash render nontransparent pixels. Desktop screenshot reviewed. Not measured: real hardware FPS, Bluetooth latency, long sessions, live deployment/offline service worker. No claim of full physical simulation.

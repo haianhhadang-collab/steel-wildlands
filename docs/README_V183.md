@@ -1,0 +1,6 @@
+# V183.0 — Intelligent Traffic & Visual Motion
+- Local bridge right-of-way prefers vehicles already on the deck over approaching traffic. Outside this context survival priority is unchanged. This is not a complete bridge reservation system.
+- A following vehicle briefly queues behind a stopped lead with an active goal, then returns to ordinary recovery if the obstruction persists. Reversing leads are excluded.
+- Cosmetic exposed tyre tread highlights advance from actual chassis displacement, reverse with backward motion and retain phase when stationary. Bridge deck wear is baked into terrain. Existing geometry and adaptive graphics retained; no audio changes.
+- Mine lifetime remains 10 simulation seconds, existing damage and pause behavior unchanged.
+- Verification: 34 JS syntax checks; 24 Chromium viewport/map combinations with 40 enemies, 120 steps each, 960 safe spawns and zero unsafe live enemies at final sample. 26 inherited focused checks and 11 additional checks passed. Separate 600-step mine test verified placement, pause, timed detonation and damage. Player HP increased only during tests. No physical device, FPS, full multi-vehicle bridge crossing, actual sound or Netlify deployment verification. Not exhaustive coverage of all proposed rules.

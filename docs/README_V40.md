@@ -1,0 +1,9 @@
+# STEEL WILDLANDS V40.0 — Natural Light & Tactical Patrol
+
+Changes from V39:
+- Temporary ambush (8–14 seconds depending on enemy ID) alternates with 18 seconds of patrol, while detection and combat still take priority. No hidden player coordinates.
+- Foreground cover cache rasterizes only the possible vehicle overlap area at original device density; bounded LRU, no repeated rendering of large trees per frame while cached.
+- Shared broad color layers for temporary and fully baked terrain, including water depth; fine details still load later. New seeded lighting/grass details and brighter sunlit canopy and stone shading.
+- Expiring projectiles travel only their remaining lifetime; corrupted saved vehicle/language/volume settings are normalized. World geometry, save keys, audio samples, graphics profiles and all eight unlocked maps retained.
+
+Validation: Chromium inline scripts with simulated localStorage, two final gameplay/audio regression suites and targeted tests. Eight maps opened directly in each suite, 12–40 enemies, initial separation >=1200. Four route tests reached within 10 units; ally obstruction/repositioning and rocket-only firing passed. Ambush/patrol transition, actual patrol movement, re-entry into ambush and close contact reaction passed. Cover artwork rendered once over 12 consecutive draws per profile (desktop/tablet high density 1.75, phone 1.5); projectile expiration test passed. Audio suite: 27 buffers, 20 voice cap, mute/resume/pause, silent pickups and result cues. Two 600-step simulations with temporary boosted player HP, valid save restored, seven malformed save mutations rejected. 32 JS files checked, 46 PWA resources present. No real-device FPS/audio/thermal, gamepad, live Netlify or PWA offline tests. HUD FPS in test screenshots is not a benchmark.

@@ -1,0 +1,9 @@
+# STEEL WILDLANDS V105.0 — Adaptive Analog Steering
+
+- Preserve 360-degree radial input, selectable dead zone and driving stick. Apply a 42 ms time-constant angular filter only to small changes (under 12 degrees) at the fixed simulation step. First input, larger changes, stick handoff and D-pad bypass the filter. Releasing the stick clears filtered state immediately. Raw input heading stays exact.
+- Near reversal, latch the turn direction at 170 degrees and release below 155 degrees, avoiding direction chatter. This is a gameplay tuning choice, not a physical simulation.
+- Analog player drive uses the existing braking rate when requested speed drops, rather than the lower acceleration rate. Full speed, acceleration, steering gain, HP and AI remain unchanged.
+- Contradictory D-pad directions no longer mask a valid analog vector; valid D-pad direction still takes priority. The regression assertion for the intentionally changed conflicting-D-pad behavior was updated; classic opposite-stick override still passes.
+- Preserve V104 graphics profiles, cooperative tile scheduling, weather, controls, touch hiding, and no campaign saves. Update cache and UI version.
+
+Verification: 34 JS syntax checks; 36 HTML references and 48 precache paths exist. 360 raw angle, 404 radial, 181 turn-throttle samples and 14 targeted checks passed. Alternating ±2 degree input test at fixed 60 Hz yielded RMS ratio 0.1972 (80.3% reduction); no physical controller measurement. 19 regression suites passed after revising the intentionally changed D-pad assertion. All 8 seeded maps passed 120 simulation steps each. Chromium inline DOM/Canvas with mocked Gamepad API, storage and RAF: 3 viewport/profile combinations, real tile generation, movement/braking, resume neutral guard, gun press and abort passed; no page errors. Not measured: actual Bluetooth latency, hardware FPS or long sessions, live deployment/offline service worker.

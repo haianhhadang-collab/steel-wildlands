@@ -1,0 +1,8 @@
+# STEEL WILDLANDS V44.0 – Gamepad Ready
+
+- V43 only used axis 0 for steering; the forward/reverse actions depended on button indices. Touch UI was controlled by coarse pointer detection independently of the controller.
+- V44 polls Gamepad API in menus and play; defaults to screen-relative eight-direction movement with left stick/D-pad (standard mapping). Classic throttle/steer remains selectable. Stick dead zone and hysteresis avoid unintended movement. A/B/X fire gun/rocket/mine, Start pauses/resumes on standard controllers. Raw mapping supports physical button capture, configurable axes and Y inversion.
+- Touch controls Auto hides on detected gamepad and returns on disconnect. Always show/hide options remain. If an actively used controller disconnects, the battle pauses and pad inputs are released. Single player only.
+- Settings → Controls → Keyboard & gamepad shows live axes/button values, detected device, reset mappings. If the browser cannot expose the controller, the game cannot bypass that limitation. Use a browser with Gamepad API and a gamepad-compatible mode.
+- V43 world, graphics, audio and AI files/settings retained. Saved battles compatible. Versioned PWA cache refreshed.
+- Tests: Chromium with synthetic navigator.getGamepads snapshots, not a real Bluetooth controller. Eight levels, analog 8 directions, D-pad, dead zone/stop, buttons and actual ammunition, Start pause/resume, disconnect fallback, raw remapping, classic input, manual touch override, denied API fallback. No observed page exceptions. Real device, controller and Netlify/PWA offline tests remain unverified.

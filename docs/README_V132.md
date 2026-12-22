@@ -1,0 +1,5 @@
+# STEEL WILDLANDS V132.0 — Touch Control Visual Redesign
+
+Changes: redesigned the touch controls to remove all arrow glyphs. The circular movement pad now uses a cleaner transparent ring-and-node design with no arrows. Weapon buttons remain transparent and use explicit symbols: a rocket icon for rockets, a mine icon for mines, and a pink crosshair for the gun. Split-layout touch controls were also restyled: steering uses left/right wheel markers and throttle uses labeled drive/reverse buttons instead of arrow buttons. The triangular weapon layout, passability rules, analog steering, graphics and gameplay balance from V131 are preserved. Revision/cache 1320.
+
+Validation: all JavaScript files passed syntax checks. Touch markup was reviewed to confirm no arrow characters remain in the touch movement or weapon controls. The language sync was updated so touch labels switch between Vietnamese and English for the redesigned controls. Service-worker cache version was bumped to avoid stale assets after deploy.

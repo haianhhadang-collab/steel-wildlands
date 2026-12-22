@@ -1,0 +1,9 @@
+# STEEL WILDLANDS V37.0 – Safer Routes & Roadside Detail
+
+Based on V36. All eight maps remain open. World geometry and quality22.js are byte-identical to V36; rules, save format and independent device budgets are retained.
+
+- AI navigation: persistent detour waypoints, stop-distance checks, speed reduction near destination, bounded look-ahead across up to four future waypoints, and three alternative detour lengths. Look-ahead is limited to one evaluation per 0.2 seconds unless a waypoint has just been reached. Local ally avoidance and loss-of-contact handling remain in place.
+- Seeded road shoulder detail: subtle pavement wear, gravel and grass adapted to the biome, baked into tile caches. Bridge and crossing exclusions. No additional collision obstacles.
+- V37.0 display in HUD, menu and settings; revision 370 assets and service worker cache.
+
+Verification: Chromium with inlined local scripts and simulated storage, manual simulation ticks (not real-time FPS measurements). Eight direct menu starts with zero progress, all expected enemy counts (12–40), safe player placement and >=1200-unit initial separation. 90 ticks per map. Four controlled obstacle cases: all retained full HP and reached within 10 units of the target after 360 ticks, vs two within 12 units in V36's analogous test. Ally-blocked shot test: alternative position reached and firing restored, flank cancelled on loss of sight. 600 additional simulation ticks at map 8 with increased player HP for testing; finite coordinates and nonnegative ammo. Save/restore checks, three profile renders, 29 JS syntax checks, 43 PWA resource paths. The initial V37 graphics test exposed an incorrect bridge helper argument; fixed and repeated. Local HTTP browser access blocked by administrator, so live offline PWA, live Netlify and actual device FPS/thermal/touch/gamepad remain unverified. Canvas 2D pseudo-3D; no claim of photorealism.

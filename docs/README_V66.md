@@ -1,0 +1,8 @@
+# STEEL WILDLANDS V66.0 — Adaptive Intelligence
+
+- Four selectable AI difficulty profiles: Easy, Normal (default), Hard, Survival. Modify local perception polling intervals, decision scheduling, memory duration, search sweeps, cover thresholds, flank cooldown, and Easy's initial shot reaction delay. Normal retains V65 role parameters. No changes to weapon damage, base weapon cooldown, HP, ammunition, driving speed, visibility range, enemy count, mine awareness, or terrain. AI path decisions still capped at two per simulation tick.
+- Bilingual main-menu difficulty selection, accessible selected state, current difficulty in HUD. Settings apply to new battles; saved battles retain their difficulty. Older saves without difficulty load as Normal. Validate stored difficulty and new AI reaction timer.
+- All map geometry, supply placement, mine lifetime, directional armor, controller bindings (R2/L2/X, both sticks), graphics and device profiles retained. Versioned cache updated.
+
+## Verification
+Chromium: 97 targeted assertions (12 menu/config, 70 behavior/stats/perception/shot delay, 15 save/start/simulation); 4 viewport menu checks; 42 controller checks plus default/custom mapping migration; 7 AI checks; 8 maps x 90 ticks on Normal; 4 profiles x 120 ticks on selected maps; 96 condition speed and 72 armor checks; 10 repair/save/mine checks; 600 ticks with 40 opponents; 7 friendly-fire/chain/witness/weather checks; 9 additional save/mine checks. No page exceptions in completed tests. No actual Bluetooth, physical device FPS or offline PWA verification; complete audio/fullscreen and all-map weather suites not rerun. Difficulty effectiveness and balance in full-length human play remain to be evaluated. No graphics quality reduction.

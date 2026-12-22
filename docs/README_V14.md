@@ -1,0 +1,11 @@
+# V14.0 – Tactical Cover AI & Natural Canopies
+
+- Wounded opponents (below 48% health) may seek nearby solid cover at medium range. Bounded candidate search uses the last observed player position, checks safe destinations and blocked line of sight, and uses a direct safe route or one path search. Cover is limited to 4.5 seconds including travel, with a short hold (about 1 second) and cooldown; close encounters interrupt hiding, and empty ammunition returns to supply logic. Low-health enemies with nearby repair supplies can prefer supplies. No HP or ammo regeneration.
+- Mid-range perception refreshed separately from pathfinding; corrected waypoint progression and checked both forward and reverse movement for unsafe terrain. Close combat, Alt/Escape, zoom and map generation unchanged.
+- Layered shot tracers, rocket exhaust and brief local impact sparks; spark effects capped, no full-screen flash. Broadleaf tree artwork uses irregular shaded foliage patches and leaf textures, baked into existing terrain caches. No change in solid geometry, routeVersion (6), vehicle scale or save format.
+- Service worker cache bumped to v14.
+
+## Verification
+- Node syntax checks: all 13 JS files. Chromium inline harness with simulated localStorage: eight stages, 64 seeded worlds, 512 safe spawn samples, 1200 simulation steps on stage 8 with temporarily boosted player health, three weapons, input, save/restore, victory/defeat, language and mobile layout.
+- Seven close-range angle/distance scenarios caused actual player damage; rocket-only, empty ammunition, blocked shot, Alt/Esc and tab visibility checks passed. Separate cover scenarios on all 8 map themes reached a safe blocked-line-of-sight position and exited cover; timeout and empty-ammo exit also exercised. These are selected test scenarios, not a guarantee for every possible position. Four viewport zoom regression checks at all eight levels; no empty sampled frame or canvas resizing.
+- Rendering and new spark checked in Chromium. Actual-origin navigation was blocked by the test environment; real deployment, service worker offline, device FPS/heat and physical gamepad remain unverified. No claim of AAA 3D graphics; Canvas 2D with pseudo-3D art retained.

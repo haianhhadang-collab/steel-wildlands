@@ -1,0 +1,6 @@
+# V186.0 — Expanded Mine Zones & Surface Audio
+- Game-only mine trigger radius: 1.5× the full prior radius for each chassis, including swept collision checks and remembered mine path checks.
+- Mine damage radius: 72 → 108 game units (+50% radius; +125% circular area), unchanged peak damage, falloff, cover rules and 10-second active simulation lifetime.
+- Engine pitch profile varies by all eight chassis. Distinct player rolling loops for asphalt, dirt/gravel, desert sand and snow, using existing world classification. Preserve V185 music mix and audio preferences. Avoid restarting surface loop every audio tick; retain bounded one active surface loop.
+- Updated VI/EN instructions and asset revision/cache. No changes to terrain geometry, graphics adaptation, AI survival or control bindings.
+- Tests: 58 focused assertions on mine radii, contact and sweep boundaries, blast damage, and audio classification; 48 audio regression assertions across 3 simulated viewports; 24 short map runs, 40 opponents and 120 fixed steps per run (last three runs completed separately without audio tick). 600-step mine lifetime with pause/resume. No physical device FPS or listening measurements; no live Netlify deployment.

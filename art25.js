@@ -1,0 +1,16 @@
+'use strict';
+// Soft penumbra in local object coordinates; baked with the object, never a live filter.
+function shadowV25(g,x,y,rx,ry,opacity=.28){g.save();g.translate(x,y);g.scale(rx,ry);let a=g.createRadialGradient(0,0,0,0,0,1);a.addColorStop(0,`rgba(16,30,26,${opacity})`);a.addColorStop(.63,`rgba(16,30,26,${opacity*.83})`);a.addColorStop(1,'rgba(16,30,26,0)');g.fillStyle=a;g.beginPath();g.arc(0,0,1,0,TAU);g.fill();g.restore()}
+// Sculpted rock slabs, weathered grain and lichen in an irregular silhouette.
+function boulderV25(g,o){let {x,y,r}=o,rr=rng(world.seed^Math.floor(x*109+y*433)),n=14,rot=rr()*TAU,lean=(rr()-.5)*r*.35,h=r*(.46+rr()*.24),base=[],ridge=[];
+ let col=level===6?'#b88769':level===3?'#c4a47c':level===5?'#9baeb6':'#949e88';shadowV25(g,x+r*.56,y+r*.55,r*1.55,r*.84,.32);shadowV25(g,x,y+r*.2,r*1.03,r*.67,.35);
+ for(let i=0;i<n;i++){let a=rot+i*TAU/n,rad=r*(.82+rr()*.18),dx=Math.cos(a)*rad,dy=Math.sin(a)*rad*.82;base.push([x+dx,y+dy]);ridge.push([x+dx*(.55+rr()*.17)+lean,y+dy*.58-h*(.64+rr()*.16)])}
+ poly(g,base,shade(col,.56));for(let i=0;i<n;i++){let j=(i+1)%n,a=base[i],b=base[j],c=ridge[j],d=ridge[i],lit=.73+.18*Math.cos(rot+(i+.5)*TAU/n+2.1);let gr=g.createLinearGradient(d[0],d[1],a[0],a[1]);gr.addColorStop(0,shade(col,lit*1.15));gr.addColorStop(1,shade(col,lit*.77));poly(g,[a,b,c,d],gr);}
+ let top=g.createLinearGradient(x-r,y-h-r*.5,x+r,y);top.addColorStop(0,shade(col,1.23));top.addColorStop(.55,col);top.addColorStop(1,shade(col,.79));poly(g,ridge,top);
+ // All grain and cracks clipped to the actual painted shape.
+ g.save();g.beginPath();for(let pts of [base,ridge]){g.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)g.lineTo(...pts[i]);g.closePath()}g.clip();
+ for(let i=0;i<14;i++){let xx=x+(rr()-.5)*r*1.6,yy=y-h*.45+(rr()-.5)*r*1.5,len=r*(.15+rr()*.32);g.lineWidth=.55+rr()*.8;g.strokeStyle=i%3?'#24392c38':'#f4e9c653';g.beginPath();g.moveTo(xx,yy);g.lineTo(xx+len*.42,yy-len*.16);g.lineTo(xx+len,yy-len*.08+rr()*2);g.stroke()}
+ for(let i=0;i<22;i++){let xx=x+(rr()-.5)*r*1.6,yy=y-h*.55+(rr()-.5)*r*1.25,s=r*(.025+rr()*.055);ellipse(g,xx,yy,s*1.4,s*.62,level===5?'#eaf7f2a0':level===3||level===6?'#e6c7984d':i%2?'#788c5170':'#c0b88a55')}
+ g.restore();}
+function treeFinishV25(g,o){if(level===3||level===5||o.style===3)return;let {x,y,r}=o,rr=rng(world.seed^Math.floor(x*327+y*519));g.save();g.lineCap='round';for(let i=0;i<16;i++){let a=rr()*TAU,d=Math.sqrt(rr())*r*.61,xx=x+Math.cos(a)*d,yy=y-r*.46+Math.sin(a)*d*.69,s=r*(.025+rr()*.035);g.strokeStyle=i%4===0?'#d1e1a18c':'#203f2d62';g.lineWidth=Math.max(.55,s*.55);g.beginPath();g.moveTo(xx-s,yy+s*.3);g.quadraticCurveTo(xx,yy-s,xx+s*1.35,yy);g.stroke()}g.restore()}
+function vehicleFinishV25(g,f,b,col,heavy,dead){if(dead)return;g.save();let gr=g.createLinearGradient(0,-b,0,b);gr.addColorStop(0,'#f5ffff9c');gr.addColorStop(.45,'#ecfaff12');gr.addColorStop(1,'#152e4a70');for(let s of [-1,1]){let y=s*b*.78;poly(g,[[f-8,y],[f-3,y*.77],[f-1,y*.49],[f-6,y*.48]],gr);g.fillStyle='#142b37';g.fillRect(-f+3,y-1.4,3,2.8);g.fillStyle='#a2b7bc';g.fillRect(-f+3.3,y-1.1,2.4,.65)}g.strokeStyle='#e8ffff80';g.lineWidth=.7;g.beginPath();g.moveTo(-9,-b*.57);g.lineTo(-5,-b*.57);g.lineTo(-5,b*.48);g.stroke();if(heavy){g.strokeStyle='#101e2977';g.strokeRect(-f+4,-b*.62,7,b*1.24);g.fillStyle='#d1d9d6';for(let i=0;i<3;i++)g.fillRect(-f+5+i*2,-b*.56,.8,1.1)}g.restore()}
