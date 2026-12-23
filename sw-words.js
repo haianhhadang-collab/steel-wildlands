@@ -51,7 +51,8 @@
   })();
 
   // ---------- gameplay ----------
-  const free = (x, y) => { try { return !solid(x, y, TOKEN_R + 6); } catch (_) { return true; } };
+  // V191.1: the map's own collision lives on world (world.solid / world.water); a sign never sits on rock, tree, wall or water.
+  const free = (x, y) => { try { return !world.solid(x, y, TOKEN_R + 6) && !(typeof world.water === 'function' && world.water(x, y)); } catch (_) { return false; } };
   function spawn() {
     const word = LIT.next(); if (!word) return false;
     for (const d of [AHEAD, AHEAD + 60, AHEAD - 50, AHEAD + 120]) {

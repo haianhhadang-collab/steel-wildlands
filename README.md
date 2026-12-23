@@ -1,8 +1,12 @@
-# STEEL WILDLANDS V191.0 – English edition with Word Gates
+# STEEL WILDLANDS V191.1 – English edition with Word Gates and Auto Aim
 
 Top-down open-world tank combat (HTML5 canvas, PWA, no build step). Part of the LIT Education learning-game set.
 
-## What is new in V191.0
+## What is new in V191.1
+- **Auto aim** (menu: Auto aim On / Off, on by default). When you fire, the tank turns toward the nearest enemy in clear sight and locks on. While you keep firing it stays on that enemy, even if another one comes closer; it picks the new nearest enemy only after you stop firing for a moment, or when the locked enemy is destroyed or lost from sight. A red bracket marks the locked enemy. Code: `autoaim191.js`.
+- Fixed: word signs used a collision check that did not exist outside `world.js`, so a sign could sit on a rock, tree or water. They now use `world.solid` and `world.water`.
+
+## V191.0
 - The game now opens in **English** by default (the VN / EN buttons still switch language).
 - **Word Gates**, on by default in English. The menu has a **Words** picker next to VN / EN: Off / English / 中文.
 
