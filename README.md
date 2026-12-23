@@ -1,9 +1,15 @@
-# STEEL WILDLANDS V192.0 – English edition with Word Gates and Auto Aim
+# STEEL WILDLANDS V192.1 – English edition with Word Gates and Auto Aim
 
 Top-down open-world tank combat (HTML5 canvas, PWA, no build step). Part of the LIT Education learning-game set.
 
 
-## What is new in V192.0
+
+## What is new in V192.1
+- **Rivals use specials too.** Every so often one enemy gets a special weapon (a red badge with the weapon icon floats over it) and fires it along with its normal shots. Their specials hit softer than yours; ice only slows you for about a second and fire burns for about two seconds.
+- **Landscape on phones.** Starting a battle on a phone asks for fullscreen and turns the screen sideways (Android Chrome, installed app). Where the browser cannot turn the screen (iPhone Safari), a "Turn your phone sideways" card pauses the battle while the phone is upright. It closes by itself when the phone is turned, or with "Keep portrait".
+- Portrait HUD: the zoom buttons no longer sit on top of the top buttons when the radar is hidden.
+
+## V192.0
 - Auto aim (V191.1) also guides missiles to the locked target.
 - **Special weapons.** Weapon crates appear near your tank (and a correct word answer gives one too). Drive over a crate to pick it up. Specials fire together with the normal gun, use no ammo, and last for a few shots:
   - 🚀 Homing missile: follows the nearest enemy and explodes.

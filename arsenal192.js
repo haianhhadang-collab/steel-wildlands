@@ -22,7 +22,7 @@
   };
   const ORDER = ['missile', 'seeker', 'cluster', 'flame', 'ice'];
   const name = t => W[t].icon + ' ' + L(W[t].vi, W[t].en);
-  const A = { on: false, inv: {}, cur: null, cool: 0, crate: null, crateCool: 6, patches: [], frost: [], bomblets: [], trails: [], flash: 0, clock: 0 };
+  const A = { ai: true, on: false, inv: {}, cur: null, cool: 0, crate: null, crateCool: 6, patches: [], frost: [], bomblets: [], trails: [], flash: 0, clock: 0 };
   const foes = () => (typeof enemies !== 'undefined' ? enemies : []).filter(e => e && e.alive);
   const free = (x, y, r) => { try { return !world.solid(x, y, r) && !(typeof world.water === 'function' && world.water(x, y)); } catch (_) { return false; } };
 
@@ -52,33 +52,63 @@
     A.cool = w.cool; chipUpdate(true);
   }
 
+  // ---------- AI specials ----------
+  // Enemy-owned specials are toned down (gun-sized base hit + small extra) so a child is not one-shot.
+  const AI_EXTRA = { missile: 14, seeker: 3, cluster: 4, flame: 5, ice: 4 };
+  const aiGap = () => ({ easy: 26, normal: 18, hard: 12 })[typeof battleDifficultyV66 === 'string' ? battleDifficultyV66 : 'normal'] || 18;
+  function aiLaunch(e) {
+    const it = e.sp192inv, type = it.type, w = W[type];
+    const offs = type === 'seeker' ? [-.14, 0, .14] : [0];
+    for (const off of offs) {
+      const m = typeof muzzleV106 === 'function' ? muzzleV106(e, 0, 0) : { x: e.x + Math.cos(e.a) * 26, y: e.y + Math.sin(e.a) * 26 };
+      shots.push({ ...m, launch106: { x: e.x, y: e.y }, a: e.a + off, k: 0, owner: e.id, tracked67: false, life: Math.max(1.4, w.life), sp192: type, tgt192: player, age192: 0, ai192: true });
+    }
+    try { Audio38.play(type === 'missile' || type === 'cluster' ? 'rocket' : 'gun', e, .7, false); } catch (_) {}
+    it.n--; if (it.n <= 0) e.sp192inv = null;
+    e.spNext192 = elapsed + 2.6;
+  }
+  function aiArm(dt) {
+    A.aiClock = (A.aiClock ?? 8) - dt;
+    if (A.aiClock > 0) return;
+    A.aiClock = aiGap() * rnd(.8, 1.2);
+    const near = foes().filter(e => !e.sp192inv && D(e, player) < 700).sort((a, b) => D(a, player) - D(b, player));
+    const e = near[Math.floor(Math.random() * Math.min(3, near.length))];
+    if (!e) { A.aiClock = 3; return; }
+    e.sp192inv = { type: ORDER[Math.floor(Math.random() * ORDER.length)], n: 2 };
+  }
+
   // ---------- flight + impact ----------
   function steer(s, dt) {
     const w = W[s.sp192]; s.age192 += dt;
     if (s.sp192 === 'missile' && A.trails.length < 140) A.trails.push({ x: s.x, y: s.y, life: .5, max: .5 });
     if (!w.turn || s.age192 < .05) return;
-    if (!s.tgt192 || !s.tgt192.alive) s.tgt192 = pickTarget(s, s.a, 520, 1.6);
+    if (!s.tgt192 || !s.tgt192.alive) s.tgt192 = s.ai192 ? (player.alive ? player : null) : pickTarget(s, s.a, 520, 1.6);
     const t = s.tgt192; if (!t) return;
     const want = Math.atan2(t.y - s.y, t.x - s.x);
     if (D(s, t) < 60) s.a = want; // terminal guidance: no orbiting around a close target
     else s.a += clampN(wrapA(want - s.a), -w.turn * dt, w.turn * dt);
   }
-  function ignite(e, t) { if (e && e !== player && e.alive) e.burn192 = Math.max(e.burn192 || 0, t); }
-  function chill(e, t) { if (e && e !== player && e.alive) e.freeze192 = Math.max(e.freeze192 || 0, t); }
+  function ignite(e, t, by) { if (e && e.alive) { e.burn192 = Math.max(e.burn192 || 0, e === player ? Math.min(t, 2.2) : t); e.burnBy192 = by; } }
+  function chill(e, t) { if (e && e.alive) e.freeze192 = Math.max(e.freeze192 || 0, e === player ? Math.min(t, 1.6) : t); }
+  // who a shot may affect: player shots hit enemies, enemy shots hit only the player
+  const victims = s => s.owner === 'p' ? foes() : (player && player.alive ? [player] : []);
   function impact(s, target) {
-    const w = W[s.sp192], x = s.x, y = s.y;
-    if (target && target !== player && w.extra) { try { hurt(target, w.extra, 'p'); } catch (_) {} }
+    const w = W[s.sp192], x = s.x, y = s.y, by = s.owner, ai = !!s.ai192;
+    if (target && target.id === by) target = null;
+    if (target && !victims(s).includes(target)) target = null;
+    const extra = ai ? AI_EXTRA[s.sp192] : w.extra;
+    if (target && extra) { try { hurt(target, extra, by); } catch (_) {} }
     switch (s.sp192) {
       case 'cluster':
-        for (let i = 0; i < 6; i++) { const a = i * 2.399 + Math.random() * .5, r = 28 + (i % 3) * 20; A.bomblets.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, t: .08 + i * .08 }); }
+        for (let i = 0; i < 6; i++) { const a = i * 2.399 + Math.random() * .5, r = 28 + (i % 3) * 20; A.bomblets.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, t: .08 + i * .08, by, ai }); }
         break;
       case 'flame':
-        if (target) ignite(target, 3.5);
-        A.patches.push({ x, y, r: 52, life: 2.8, max: 2.8 });
+        if (target) ignite(target, 3.5, by);
+        A.patches.push({ x, y, r: 52, life: 2.8, max: 2.8, by, ai });
         break;
       case 'ice':
         if (target) chill(target, 3.2);
-        for (const e of foes()) if (e !== target && D(e, s) < 90) chill(e, 1.8);
+        for (const e of victims(s)) if (e !== target && D(e, s) < 90) chill(e, 1.8);
         A.frost.push({ x, y, life: .75, max: .75 });
         break;
     }
@@ -91,16 +121,20 @@
     A.clock += dt; A.cool = Math.max(0, A.cool - dt); A.flash = Math.max(0, A.flash - dt);
     const firing = !!(keys.gun || edge.gun || edge.rocket);
     if (firing && player.alive && A.cur && A.inv[A.cur] > 0 && A.cool <= 0) launch(A.cur);
-    for (const e of foes()) {
+    for (const e of [player, ...foes()]) {
+      if (!e.alive) { e.burn192 = 0; e.freeze192 = 0; continue; }
       if (e.burn192 > 0) {
-        e.burn192 -= dt; e.burnAcc192 = (e.burnAcc192 || 0) + dt * 6;
-        if (e.burnAcc192 >= 1.5) { e.burnAcc192 -= 1.5; try { hurt(e, 1.5, 'p'); } catch (_) {} }
+        e.burn192 -= dt; e.burnAcc192 = (e.burnAcc192 || 0) + dt * (e === player ? 4 : 6);
+        if (e.burnAcc192 >= 1.5) { e.burnAcc192 -= 1.5; try { hurt(e, 1.5, e.burnBy192 || 'p'); } catch (_) {} }
       }
       if (e.freeze192 > 0) e.freeze192 -= dt;
     }
-    for (const p of A.patches) { p.life -= dt; for (const e of foes()) if (D(e, p) < p.r + 12) ignite(e, 1.3); }
+    if (A.ai) {
+      aiArm(dt);
+    }
+    for (const p of A.patches) { p.life -= dt; for (const e of victims({ owner: p.ai ? 'ai' : 'p' })) if (D(e, p) < p.r + 12) ignite(e, 1.3, p.by); }
     A.patches = A.patches.filter(p => p.life > 0);
-    for (const b of A.bomblets) { b.t -= dt; if (b.t <= 0) { try { blast(b.x, b.y, 48, 11, 'p', 'blast', 'p'); } catch (_) {} } }
+    for (const b of A.bomblets) { b.t -= dt; if (b.t <= 0) { try { if (b.ai) blast(b.x, b.y, 44, 7, b.by, 'blast', b.by); else blast(b.x, b.y, 48, 11, 'p', 'blast', 'p'); } catch (_) {} } }
     A.bomblets = A.bomblets.filter(b => b.t > 0);
     for (const f of A.frost) f.life -= dt; A.frost = A.frost.filter(f => f.life > 0);
     for (const t of A.trails) t.life -= dt; A.trails = A.trails.filter(t => t.life > 0);
@@ -194,7 +228,16 @@
       }
       g.restore();
     }
-    for (const e of foes()) {
+    for (const e of foes()) if (e.sp192inv) {
+      const w = W[e.sp192inv.type], bob = Math.sin(t * .008 + e.id) * 2;
+      g.save(); g.translate(e.x, e.y - 42 + bob);
+      g.fillStyle = 'rgba(120,20,20,.85)'; g.beginPath(); g.arc(0, 0, 13, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#ff6a50'; g.lineWidth = 2; g.stroke();
+      g.font = '15px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(w.icon, 0, 1);
+      g.restore();
+    }
+    for (const e of [player, ...foes()]) {
+      if (!e || !e.alive) continue;
       if (e.burn192 > 0) for (let i = 0; i < 5; i++) {
         const a = i * 1.26 + t * .004, fl = 6 + 4 * Math.sin(t * .025 + i * 2);
         g.fillStyle = i % 2 ? 'rgba(255,110,30,.78)' : 'rgba(255,220,90,.82)';
@@ -244,6 +287,11 @@
     window.fire = function (v, k) {
       const r = origFire.apply(this, arguments);
       if (r && v && v !== player && v.freeze192 > 0 && Array.isArray(v.cool)) v.cool[k] *= 2.4;
+      // AI specials go off together with a real gun/rocket shot, so they follow the enemy's own aim and sight rules
+      try {
+        if (r && A.on && A.ai && v && v !== player && k < 2 && v.sp192inv && player && player.alive && elapsed >= (v.spNext192 || 0) && D(v, player) < 640
+          && Math.abs(wrapA(Math.atan2(player.y - v.y, player.x - v.x) - v.a)) < .6) aiLaunch(v);
+      } catch (e) { console.error('[V192.1 ai special]', e); }
       return r;
     };
   }
@@ -252,7 +300,8 @@
     window.startGame = function () {
       A.on = false; A.inv = {}; A.cur = null; A.crate = null; A.patches = []; A.frost = []; A.bomblets = []; A.trails = [];
       const r = origStart.apply(this, arguments);
-      A.on = true; A.cool = 0; A.crateCool = 6; A.clock = 0; chipUpdate(true);
+      A.on = true; A.cool = 0; A.crateCool = 6; A.clock = 0; A.aiClock = 10; chipUpdate(true);
+      try { for (const e of [player, ...enemies]) if (e) { e.sp192inv = null; e.burn192 = 0; e.freeze192 = 0; } } catch (_) {}
       return r;
     };
   }

@@ -218,3 +218,13 @@ nav button:not(.primary){background:linear-gradient(165deg,#24566c,#102c40 40%,#
 .arsenal192{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 9px;border-radius:10px;border:1px solid rgba(255,190,90,.6);background:rgba(16,22,32,.8);color:#fff;font:inherit;cursor:pointer;pointer-events:auto;vertical-align:middle}
 .arsenal192 b{font-size:17px}.arsenal192 small{font-size:11px;color:#ffd58a}
 .arsenal192.flash192{box-shadow:0 0 0 3px rgba(255,200,80,.75),0 0 16px rgba(255,170,60,.7)}
+
+/* V192.1 landscape prompt + portrait HUD fix */
+#rotate192{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(8,16,22,.92);color:#fff;text-align:center;font:600 18px system-ui,sans-serif}
+#rotate192[hidden]{display:none}
+#rotate192 .phone192{font-size:64px;animation:turn192 1.6s ease-in-out infinite}
+#rotate192 .row192{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#rotate192 button{min-width:140px;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #8fc7d8;background:#16384a;color:#fff;font:inherit;font-size:16px;touch-action:manipulation}
+#rotate192 .turn192{background:#e0902c;border-color:#ffd18a;color:#1a1206}
+@keyframes turn192{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media(max-width:520px) and (orientation:portrait){#game.radar-off #zoomTools{top:98px!important;right:6px!important}}
