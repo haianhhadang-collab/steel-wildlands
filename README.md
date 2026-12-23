@@ -1,8 +1,19 @@
-# STEEL WILDLANDS V191.1 – English edition with Word Gates and Auto Aim
+# STEEL WILDLANDS V192.0 – English edition with Word Gates and Auto Aim
 
 Top-down open-world tank combat (HTML5 canvas, PWA, no build step). Part of the LIT Education learning-game set.
 
-## What is new in V191.1
+
+## What is new in V192.0
+- Auto aim (V191.1) also guides missiles to the locked target.
+- **Special weapons.** Weapon crates appear near your tank (and a correct word answer gives one too). Drive over a crate to pick it up. Specials fire together with the normal gun, use no ammo, and last for a few shots:
+  - 🚀 Homing missile: follows the nearest enemy and explodes.
+  - ✨ Seeker rounds: a volley of three bullets that bend toward the target.
+  - 💥 Cluster bomb: bursts into several small explosions.
+  - 🔥 Fire shell: sets the enemy on fire (damage over time) and leaves burning ground.
+  - ❄️ Ice shell: freezes the enemy for a few seconds (it drives slowly).
+- The HUD shows the current special and its charges. Tap it, or press **Q**, to switch when you hold more than one.
+
+## V191.1
 - **Auto aim** (menu: Auto aim On / Off, on by default). When you fire, the tank turns toward the nearest enemy in clear sight and locks on. While you keep firing it stays on that enemy, even if another one comes closer; it picks the new nearest enemy only after you stop firing for a moment, or when the locked enemy is destroyed or lost from sight. A red bracket marks the locked enemy. Code: `autoaim191.js`.
 - Fixed: word signs used a collision check that did not exist outside `world.js`, so a sign could sit on a rock, tree or water. They now use `world.solid` and `world.water`.
 

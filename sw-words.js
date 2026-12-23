@@ -74,7 +74,8 @@
       const before = player.hp; player.hp = Math.min(player.max, player.hp + player.max * .15);
       let shells = 0;
       if (Array.isArray(player.ammo) && Array.isArray(player.caps)) { const old = player.ammo[0]; player.ammo[0] = Math.min(player.caps[0], old + 2); shells = player.ammo[0] - old; }
-      say('✓ ' + meaning + ' · +' + Math.round(player.hp - before) + ' HP' + (shells > 0 ? ' · +' + shells + ' ' + L('đạn', 'shells') : ''), 'ok');
+      let wpn = ''; try { wpn = window.Arsenal192?.reward?.() || ''; } catch (_) {}
+      say('✓ ' + meaning + ' · +' + Math.round(player.hp - before) + ' HP' + (shells > 0 ? ' · +' + shells + ' ' + L('đạn', 'shells') : '') + (wpn ? ' · ' + wpn : ''), 'ok');
       try { if (typeof syncAmmo143 === 'function') syncAmmo143(); } catch (_) {}
     } else {
       player.v = 0;

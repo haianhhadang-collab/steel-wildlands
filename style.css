@@ -213,3 +213,8 @@ nav button:not(.primary){background:linear-gradient(165deg,#24566c,#102c40 40%,#
 
 /* V165: exact enemy counts on touch, keyboard and gamepad. */
 .enemy-stepper-v165{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;margin:0 0 14px}.enemy-stepper-v165 button{font-size:25px;min-height:44px;padding:4px}.enemy-stepper-v165 output{text-align:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;color:#e8f8ff}.enemy-stepper-v165 button[aria-disabled=true]{opacity:.5}.enemy-stepper-v165 button:focus-visible,.enemy-count-quick-v164 button:focus-visible{outline:2px solid #f4dc8b;outline-offset:2px}
+
+/* V192 arsenal */
+.arsenal192{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 9px;border-radius:10px;border:1px solid rgba(255,190,90,.6);background:rgba(16,22,32,.8);color:#fff;font:inherit;cursor:pointer;pointer-events:auto;vertical-align:middle}
+.arsenal192 b{font-size:17px}.arsenal192 small{font-size:11px;color:#ffd58a}
+.arsenal192.flash192{box-shadow:0 0 0 3px rgba(255,200,80,.75),0 0 16px rgba(255,170,60,.7)}
